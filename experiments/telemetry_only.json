@@ -1,0 +1,6 @@
+{
+  "schema": 2,
+  "name": "telemetry_only",
+  "metadata": {"purpose": "Zero commands only; verify telemetry before motion"},
+  "steps": [{"duration_s": 2.0, "motors_pct": [0, 0, 0, 0]}]
+}

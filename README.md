@@ -1,2 +1,74 @@
-# ROS2_VEX_IQ-public
-Open software for Raspberry Pi + VEX IQ omni-drive control, telemetry and repeatable experiments.
+# ROS2_VEX_IQ
+
+Open software for Raspberry Pi + VEX IQ omni-drive control, telemetry and repeatable motion experiments.
+
+The goal is to make a small robot's motion predictable by recording what was commanded, how its motors responded, and how the body actually moved. The robot has four ordinary omni wheels, one on each side; neighbouring wheels are 90 degrees apart.
+
+![Physical omni-wheel robot](docs/images/robot.jpg)
+
+**Research prototype.** USB communication and manual gamepad control were observed on the physical robot during development. The new telemetry/experiment firmware and SSH runner have been tested offline; their operation on the robot still needs bench validation. ROS 2 and AprilTag localization are not implemented.
+
+## What is available
+
+| Component | State |
+| --- | --- |
+| Gamepad input through Pygame | Implemented; controller axes and buttons can be inspected |
+| Legacy USB drive format `M,L,R,F,B` | Implemented; compatibility example has no watchdog or telemetry |
+| Experiment protocol `HELLO2/C2/S2/STOP2` | Implemented and tested with a fake transport; not hardware validated |
+| Encoder positions and measured motor RPM | Included in the new Brain telemetry source; not yet measured with this firmware |
+| Inertial rotation and Z-axis angular rate | Included in the new Brain telemetry source |
+| Bounded plans, JSONL logs and SSH/SCP collection | Implemented and tested offline |
+| Camera calibration, AprilTag coordinates and slip estimation | Planned |
+| Automatic controller tuning and closed-loop chassis control | Planned |
+
+The name preserves the project's original direction. It currently runs **without ROS 2**. There is no bundled AI service or cloud credential: an external experiment planner can invoke the CLI and analyze the collected files.
+
+## How experiments work
+
+```mermaid
+flowchart LR
+    A[Experiment plan] --> B[SSH runner]
+    B --> C[Raspberry Pi]
+    C -->|USB motor commands| D[VEX IQ Brain]
+    D -->|Encoders and inertial measurements| C
+    C --> E[Timestamped JSONL journal]
+    E -->|SCP| F[Local analysis]
+```
+
+All wheel values use **L, R, F, B** order. Timing and motor command delivery happen locally on the Pi; the planner works between bounded trials. Brain and Pi timestamps use different clocks. Encoder motion alone cannot reveal translational wheel slip; external position measurements are planned for that purpose.
+
+## Try the software without hardware
+
+From the repository root with Python 3:
+
+```bash
+python -m compileall -q raspberry_pi vex_iq tools
+python -m unittest discover -s tests -v
+python raspberry_pi/run_experiment.py experiments/telemetry_only.json --dry-run
+```
+
+These checks use the standard library and fake hardware modules. They do not open USB or establish SSH connections. The VEX `vex` module is supplied by VEXcode on the Brain; desktop compilation does not validate its runtime behaviour.
+
+## Use a Raspberry Pi
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m serial.tools.list_ports -v
+```
+
+Choose the **VEX Robotics User Port** from the current list. The `/dev/ttyACM1` default is an example device name; USB enumeration can change.
+
+Before moving wheels, load `vex_iq/brain_experiments.py` through VEXcode IQ, keep the Brain stationary during calibration, and follow the [bench validation and experiment instructions](docs/EXPERIMENTS.md). Start with the zero-only plan. A software `STOPPED` report confirms the stop API call; it does not prove the chassis is physically stationary.
+
+## Repository guide
+
+- [Experiment setup, plans and log collection](docs/EXPERIMENTS.md)
+- [Experiment protocol 2 specification, in Russian](docs/PROTOCOL_EXPERIMENTS_V2.md)
+- [Legacy command compatibility](docs/PROTOCOL_CURRENT.md)
+- [Hardware arrangement and external CAD sources](docs/HARDWARE.md)
+- [Pi programs](raspberry_pi/README.md)
+- [Third-party and media notices](THIRD_PARTY_NOTICES.md)
+
+The software and documentation are available under the [MIT license](LICENSE). The physical-robot photograph has a separate CC BY 4.0 notice. VEX firmware, SDKs and mechanical CAD libraries are not part of this distribution. The publication contains source code and an example photograph; it contains no recorded household video or experiment journals.

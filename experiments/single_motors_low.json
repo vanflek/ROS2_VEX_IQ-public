@@ -1,0 +1,14 @@
+{
+  "schema": 2,
+  "name": "single_motors_low",
+  "metadata": {"purpose": "Check L/R/F/B mapping and encoder signs; bench test first"},
+  "steps": [
+    {"duration_s": 0.3, "motors_pct": [12, 0, 0, 0]},
+    {"duration_s": 0.5, "motors_pct": [0, 0, 0, 0]},
+    {"duration_s": 0.3, "motors_pct": [0, 12, 0, 0]},
+    {"duration_s": 0.5, "motors_pct": [0, 0, 0, 0]},
+    {"duration_s": 0.3, "motors_pct": [0, 0, 12, 0]},
+    {"duration_s": 0.5, "motors_pct": [0, 0, 0, 0]},
+    {"duration_s": 0.3, "motors_pct": [0, 0, 0, 12]}
+  ]
+}
