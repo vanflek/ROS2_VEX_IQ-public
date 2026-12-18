@@ -4,6 +4,8 @@ This project is a platform for setting up repeatable experiments on a four-wheel
 
 **Current boundary:** legacy USB command delivery and manual control have been exercised on the robot. A locally timed command pulse followed by zero commands was also issued over SSH using the legacy format, without recording sensor feedback or externally verifying the motion. Protocol 2 telemetry, its watchdog and the experiment runner are implemented and tested with fakes, but still require hardware validation. Camera capture, AprilTag localization, sensor fusion and automatic chassis tuning are planned.
 
+The [physical motion demo](videos/robot-motion-demo.mp4) shows the chassis moving and turning on a tiled floor. It is a selected visual demonstration, not a synchronized telemetry trial or a measurement of slip, accuracy or latency. See [the media notes](videos/README.md) for its publication format.
+
 ## Experiments the platform is designed to support
 
 | Question | Measurements to compare | Additional work required |

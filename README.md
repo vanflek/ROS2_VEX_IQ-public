@@ -8,6 +8,12 @@ The goal is to make a small robot's motion predictable by recording what was com
 
 **Research prototype.** USB communication and manual gamepad control were observed on the physical robot during development. A locally timed motor-command pulse followed by zero commands was also sent from an SSH-invoked Pi script using the legacy protocol; no sensor feedback or external motion measurement was recorded in that check. The new telemetry/experiment firmware and SSH runner have been tested offline; their operation on the robot still needs bench validation. ROS 2 and AprilTag localization are not implemented.
 
+## Robot in motion
+
+[![Watch the physical omni-wheel robot moving and turning on a tiled floor](docs/images/robot-motion-demo.jpg)](docs/videos/robot-motion-demo.mp4)
+
+[Watch or download the MP4 demo](https://github.com/vanflek/ROS2_VEX_IQ-public/raw/refs/heads/main/docs/videos/robot-motion-demo.mp4) — about 10.5 seconds, 1080p at 60 fps, silent. The owner's recording shows physical chassis movement and turning; it does not include synchronized motor telemetry or AprilTag tracking, and does not establish autonomous operation or quantitative drive performance. The publication copy omits audio and phone metadata. [Media details](docs/videos/README.md).
+
 ## Motion experiments and external tracking
 
 The platform is designed to let an operator configure bounded motion experiments, collect motor and inertial telemetry, and compare successive trials. The prepared protocol 2 software links commands to encoder positions, measured motor RPM and gyro readings in a timestamped journal. Deploying and validating that firmware/client pair is the next step toward experiments with sensor feedback.
@@ -72,10 +78,11 @@ Before moving wheels, load `vex_iq/brain_experiments.py` through VEXcode IQ, kee
 
 - [Experiment setup, plans and log collection](docs/EXPERIMENTS.md)
 - [Motion research and planned AprilTag measurements](docs/MOTION_RESEARCH.md)
+- [Physical motion demo and media details](docs/videos/README.md)
 - [Experiment protocol 2 specification, in Russian](docs/PROTOCOL_EXPERIMENTS_V2.md)
 - [Legacy command compatibility](docs/PROTOCOL_CURRENT.md)
 - [Hardware arrangement and external CAD sources](docs/HARDWARE.md)
 - [Pi programs](raspberry_pi/README.md)
 - [Third-party and media notices](THIRD_PARTY_NOTICES.md)
 
-The software and documentation text are available under the [MIT license](LICENSE). The physical-robot photograph and explanatory illustrations have separate CC BY 4.0 notices. [Illustration notes and generation prompts](docs/images/README.md) identify the schematic assets and their source photograph. VEX firmware, SDKs and mechanical CAD libraries are not part of this distribution. The publication contains source code, a photograph and schematic illustrations; it contains no recorded household video or experiment journals.
+The software and documentation text are available under the [MIT license](LICENSE). The physical-robot photograph, explanatory illustrations, selected demo video and its poster have separate CC BY 4.0 notices. [Illustration notes and generation prompts](docs/images/README.md) identify the schematic assets and their source photograph. VEX firmware, SDKs and mechanical CAD libraries are not part of this distribution. Media is limited to selected project illustrations and robot footage; raw phone originals, unreviewed room recordings and experiment journals are not included.
