@@ -19,7 +19,7 @@ python -m serial.tools.list_ports -v
 
 The local gamepad example uses Amazon Luna Controller input through Pygame. Axis layouts vary by controller; inspect them before relying on the legacy mixer.
 
-An external overhead camera and AprilTag tracking are planned to measure chassis motion. Neither camera capture nor position feedback is implemented in this software distribution. Stereo is not a requirement of the current software.
+AprilTag tracking is planned to measure chassis motion. The proposed arrangements are a fixed overhead camera tracking a marker on the robot, or a rigidly mounted onboard camera observing mapped markers on the ceiling. Neither camera capture nor position feedback is implemented in this software distribution. Stereo is not required for these marker-based arrangements. See [motion research and camera experiment design](MOTION_RESEARCH.md).
 
 ## Manufacturer resources
 

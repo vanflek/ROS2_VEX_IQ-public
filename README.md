@@ -6,7 +6,17 @@ The goal is to make a small robot's motion predictable by recording what was com
 
 ![Physical omni-wheel robot](docs/images/robot.jpg)
 
-**Research prototype.** USB communication and manual gamepad control were observed on the physical robot during development. The new telemetry/experiment firmware and SSH runner have been tested offline; their operation on the robot still needs bench validation. ROS 2 and AprilTag localization are not implemented.
+**Research prototype.** USB communication and manual gamepad control were observed on the physical robot during development. A locally timed motor-command pulse followed by zero commands was also sent from an SSH-invoked Pi script using the legacy protocol; no sensor feedback or external motion measurement was recorded in that check. The new telemetry/experiment firmware and SSH runner have been tested offline; their operation on the robot still needs bench validation. ROS 2 and AprilTag localization are not implemented.
+
+## Motion experiments and external tracking
+
+The platform is designed to let an operator configure bounded motion experiments, collect motor and inertial telemetry, and compare successive trials. The prepared protocol 2 software links commands to encoder positions, measured motor RPM and gyro readings in a timestamped journal. Deploying and validating that firmware/client pair is the next step toward experiments with sensor feedback.
+
+Research questions include how each motor responds to a setpoint, how the chassis behaves in different travel directions, and how surface, load and command changes affect wheel slip. A planned AprilTag camera stream would add independently measured body position and heading, allowing motor rotation to be compared with actual chassis motion.
+
+Two camera arrangements are under consideration: a fixed overhead camera tracking one marker on the robot, and an onboard camera observing a mapped set of ceiling markers. Neither camera arrangement is implemented yet. Fast timing and corrections belong in local software; a person or AI planner can analyze completed trials and choose the next experiment.
+
+See [motion research, telemetry and camera experiment design](docs/MOTION_RESEARCH.md) for the proposed measurements, camera arrangements and implementation boundaries.
 
 ## What is available
 
@@ -34,6 +44,8 @@ flowchart LR
     C --> E[Timestamped JSONL journal]
     E -->|SCP| F[Local analysis]
 ```
+
+This diagram describes the prepared protocol 2 experiment path, which still requires hardware validation. The legacy Brain program does not send the encoder/inertial return stream shown here.
 
 All wheel values use **L, R, F, B** order. Timing and motor command delivery happen locally on the Pi; the planner works between bounded trials. Brain and Pi timestamps use different clocks. Encoder motion alone cannot reveal translational wheel slip; external position measurements are planned for that purpose.
 
@@ -65,6 +77,7 @@ Before moving wheels, load `vex_iq/brain_experiments.py` through VEXcode IQ, kee
 ## Repository guide
 
 - [Experiment setup, plans and log collection](docs/EXPERIMENTS.md)
+- [Motion research and planned AprilTag measurements](docs/MOTION_RESEARCH.md)
 - [Experiment protocol 2 specification, in Russian](docs/PROTOCOL_EXPERIMENTS_V2.md)
 - [Legacy command compatibility](docs/PROTOCOL_CURRENT.md)
 - [Hardware arrangement and external CAD sources](docs/HARDWARE.md)

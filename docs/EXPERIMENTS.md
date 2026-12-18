@@ -2,6 +2,8 @@
 
 An external planner or operator provides a JSON plan. The Pi executes it locally, sends motor commands, records sensor responses and stops the session. The host-side SSH tool downloads the journal for analysis. The new firmware/client pair is **hardware-unverified**.
 
+For the research questions this platform is intended to support, and the planned use of an external or onboard AprilTag camera, see [motion research and experiment design](MOTION_RESEARCH.md). Camera capture, camera poses and fusion with motor telemetry are not part of the current runner.
+
 ## Programs
 
 - [Brain firmware](../vex_iq/brain_experiments.py): VEXcode IQ source for protocol 2.
