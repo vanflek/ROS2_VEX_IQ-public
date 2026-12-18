@@ -21,3 +21,9 @@ Official CAD downloads and their usage notice are available at <https://kb.vex.c
 `docs/images/robot.jpg`: **Physical omni-wheel robot**, ROS2_VEX_IQ project author, 2026. Licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
 Personal image metadata was removed for publication. The compressed image stream was preserved. The photo license covers the photograph, not the intellectual property in the depicted commercial products.
+
+## Documentation illustrations
+
+`docs/images/experiment-workflow.png` and `docs/images/apriltag-camera-setups.png`: **Experiment architecture and planned AprilTag camera arrangements**, ROS2_VEX_IQ project author, 2026; AI-assisted illustrations generated with the built-in image-generation tool using the project photograph as a hardware appearance reference. Licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+These illustrations are schematic explanations, not manufacturer CAD, printable marker patterns or measured performance results. Product names and marks identify hardware and do not imply endorsement. See [illustration notes and prompts](docs/images/README.md) for their provenance and generation instructions.

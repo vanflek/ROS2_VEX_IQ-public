@@ -16,6 +16,8 @@ Research questions include how each motor responds to a setpoint, how the chassi
 
 Two camera arrangements are under consideration: a fixed overhead camera tracking one marker on the robot, and an onboard camera observing a mapped set of ceiling markers. Neither camera arrangement is implemented yet. Fast timing and corrections belong in local software; a person or AI planner can analyze completed trials and choose the next experiment.
 
+![Two planned AprilTag setups: a fixed overhead camera observes one marker on the robot; an upward-facing onboard camera observes mapped ceiling markers. Both aim to provide body position, heading and capture time.](docs/images/apriltag-camera-setups.png)
+
 See [motion research, telemetry and camera experiment design](docs/MOTION_RESEARCH.md) for the proposed measurements, camera arrangements and implementation boundaries.
 
 ## What is available
@@ -35,15 +37,7 @@ The name preserves the project's original direction. It currently runs **without
 
 ## How experiments work
 
-```mermaid
-flowchart LR
-    A[Experiment plan] --> B[SSH runner]
-    B --> C[Raspberry Pi]
-    C -->|USB motor commands| D[VEX IQ Brain]
-    D -->|Encoders and inertial measurements| C
-    C --> E[Timestamped JSONL journal]
-    E -->|SCP| F[Local analysis]
-```
+![Experiment architecture: a bounded plan runs on the Pi, commands go to the Brain and chassis, prepared telemetry returns to a journal, and analysis selects the next trial. AprilTag input is planned.](docs/images/experiment-workflow.png)
 
 This diagram describes the prepared protocol 2 experiment path, which still requires hardware validation. The legacy Brain program does not send the encoder/inertial return stream shown here.
 
@@ -84,4 +78,4 @@ Before moving wheels, load `vex_iq/brain_experiments.py` through VEXcode IQ, kee
 - [Pi programs](raspberry_pi/README.md)
 - [Third-party and media notices](THIRD_PARTY_NOTICES.md)
 
-The software and documentation are available under the [MIT license](LICENSE). The physical-robot photograph has a separate CC BY 4.0 notice. VEX firmware, SDKs and mechanical CAD libraries are not part of this distribution. The publication contains source code and an example photograph; it contains no recorded household video or experiment journals.
+The software and documentation text are available under the [MIT license](LICENSE). The physical-robot photograph and explanatory illustrations have separate CC BY 4.0 notices. [Illustration notes and generation prompts](docs/images/README.md) identify the schematic assets and their source photograph. VEX firmware, SDKs and mechanical CAD libraries are not part of this distribution. The publication contains source code, a photograph and schematic illustrations; it contains no recorded household video or experiment journals.

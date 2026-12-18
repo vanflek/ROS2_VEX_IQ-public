@@ -21,6 +21,8 @@ Motor percentages are velocity setpoints, not measured chassis speed or motor po
 
 ## Prepared telemetry path
 
+![Bounded motor-command plans, Pi timing, Brain commands, the prepared telemetry return, a timestamped journal and analysis between trials. Camera input remains planned.](images/experiment-workflow.png)
+
 The matching [Brain source](../vex_iq/brain_experiments.py) and [Pi runner](../raspberry_pi/run_experiment.py) implement the separate [protocol 2](PROTOCOL_EXPERIMENTS_V2.md). The prepared journal records:
 
 - The bounded plan, its hash and operator-supplied trial conditions.
@@ -35,6 +37,8 @@ Sensor reads are sequential. A sample records their start and end times, rather 
 The legacy `M,L,R,F,B` Brain example sends no USB acknowledgment or telemetry and has no watchdog. Loading the matching experimental firmware and completing the [bench checks](EXPERIMENTS.md#bench-validation-before-motion) are required before treating the prepared return channel as available on a robot. The existing runner's command and duration limits continue to apply.
 
 ## Planned camera arrangements
+
+![Comparison of a fixed overhead camera tracking a robot-mounted marker and an onboard upward-facing camera tracking mapped ceiling markers. Both are planned integrations.](images/apriltag-camera-setups.png)
 
 ### Fixed overhead camera, one marker on the robot
 
